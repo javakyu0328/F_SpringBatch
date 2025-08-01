@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3308/db_member?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: Administrator
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+  batch:
+    job:
+      enabled: false  # 배치 Job 자동 실행 비활성화 (수동 실행으로 변경)
+    jdbc:
+      initialize-schema: always  # 배치 메타데이터 테이블 자동 생성
+      table-prefix: BATCH_  # 배치 테이블 접두사 설정
+
+logging:
+  level:
+    org.springframework.batch: DEBUG
+    com.moive.batch: DEBUG
